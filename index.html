@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ventes - Pharmacie</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/ventes.css">
+</head>
+<body>
+  <nav>
+    <a href="index.html">Accueil</a>
+    <a href="stock.html">Stock</a>
+    <a href="ventes.html">Ventes</a>
+    <a href="appro.html">Approvisionnement</a>
+  </nav>
+
+  <main>
+    <h1>Ventes</h1>
+
+    <section class="carte">
+      <h2>Ajouter au panier</h2>
+      <div class="ligne-form">
+        <select id="select-med"></select>
+        <input type="number" id="quantite" min="1" value="1">
+        <button id="btn-ajouter">Ajouter</button>
+      </div>
+      <p id="message"></p>
+    </section>
+
+    <section class="carte">
+      <h2>Panier</h2>
+      <table>
+        <thead>
+          <tr><th>Médicament</th><th>Prix</th><th>Quantité</th><th>Sous-total</th><th></th></tr>
+        </thead>
+        <tbody id="panier"></tbody>
+        <tfoot>
+          <tr><td colspan="3"><strong>TOTAL</strong></td><td id="total">0.00</td><td></td></tr>
+        </tfoot>
+      </table>
+      <div class="ligne-form">
+        <button id="btn-valider">Valider la vente</button>
+        <button id="btn-vider" class="secondaire">Vider le panier</button>
+      </div>
+    </section>
+
+    <section class="carte" id="zone-ticket" hidden>
+      <h2>Ticket de caisse</h2>
+      <pre id="ticket"></pre>
+      <button id="btn-telecharger">Télécharger le ticket (.txt)</button>
+    </section>
+
+    <section class="carte">
+      <h2>Historique des ventes</h2>
+      <table>
+        <thead>
+          <tr><th>N°</th><th>Date</th><th>Total</th><th></th></tr>
+        </thead>
+        <tbody id="historique"></tbody>
+      </table>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
