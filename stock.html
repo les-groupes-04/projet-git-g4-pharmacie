@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Gestion du Stock - Pharmacie</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="fenetre plein-ecran">
+  <div class="titre">
+    <span>➕ Gestion d'une pharmacie — Module A (Stock)</span>
+    <a href="index.html" style="color:white; text-decoration:none;">🏠 Accueil</a>
+  </div>
+
+  <div class="corps">
+    <!-- Menu gauche -->
+    <div class="menu">
+      <a href="index.html">🏠 Accueil</a>
+      <a href="stock.html" class="actif">💊 Médicaments (Stock)</a>
+      <a href="#">🛒 Ventes</a>
+      <a href="#">🚚 Approvisionnement</a>
+    </div>
+
+    <!-- Zone de travail Stock -->
+    <div class="zone-stock">
+      <!-- Formulaire (7 champs demandés) -->
+      <form id="formStock" class="form-stock">
+        <input type="hidden" id="editIndex" value="-1">
+        <input type="text" id="code" placeholder="Code (ex: MED01)" required>
+        <input type="text" id="nom" placeholder="Nom du médicament" required>
+        <input type="text" id="cat" placeholder="Catégorie" required>
+        <input type="number" id="prix" placeholder="Prix (Ar)" required>
+        <input type="number" id="qte" placeholder="Quantité" required>
+        <input type="number" id="seuil" placeholder="Seuil d'alerte" required>
+        <input type="date" id="peremp" title="Date de péremption" required>
+        <button type="submit" id="btnSubmit">Enregistrer</button>
+      </form>
+
+      <!-- Boutons de filtre -->
+      <div class="filtres">
+        <button onclick="afficher('tout')">📋 Tout le stock</button>
+        <button onclick="afficher('seuil')">⚠️ Sous le seuil</button>
+        <button onclick="afficher('perime')">🚨 Périmés ou < 30 jours</button>
+      </div>
+
+      <!-- Tableau des résultats -->
+      <table>
+        <thead>
+          <tr>
+            <th>Code</th><th>Nom</th><th>Catégorie</th><th>Prix</th>
+            <th>Stock (Seuil)</th><th>Péremption</th><th>Alerte</th><th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="listeMed"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<script>
+  let stock = JSON.parse(localStorage.getItem('pharma_stock')) || [
+    { code: "MED01", nom: "Paracétamol", cat: "Antalgique", prix: 1500, qte: 5, seuil: 10, peremp: "2027-05-10" },
+    { code: "MED02", nom: "Amoxicilline", cat: "Antibiotique", prix: 8000, qte: 20, seuil: 10, peremp: "2026-12-20" }
+  ];
+
+  function sauver() { localStorage.setItem('pharma_stock', JSON.stringify(stock)); }
+
+  function afficher(filtre = 'tout') {
+    const tbody = document.getElementById('listeMed');
+    tbody.innerHTML = '';
+    const aujourdhui = new Date();
+
+    stock.forEach((m, i) => {
+      const joursRestants = Math.ceil((new Date(m.peremp) - aujourdhui) / (1000 * 60 * 60 * 24));
+      const estBas = m.qte <= m.seuil;
+      const estPerime = joursRestants <= 30;
+
+      if (filtre === 'seuil' && !estBas) return;
+      if (filtre === 'perime' && !estPerime) return;
+
+      let alerte = '✅ OK';
+      if (estBas) alerte = '⚠️ Stock bas';
+      if (joursRestants < 0) alerte = '🚨 Périmé';
+      else if (estPerime) alerte =`🚨 Expire (${joursRestants}j)`;
+
+      tbody.innerHTML += <tr>
+        <td>${m.code}</td><td>${m.nom}</td><td>${m.cat}</td><td>${m.prix} Ar</td>
+        <td><b>${m.qte}</b> (${m.seuil})</td><td>${m.peremp}</td><td><b>${alerte}</b></td>
+        <td>
+          <button onclick="modifier(${i})">✏️</button>
+          <button onclick="supprimer(${i})">🗑️</button>
+        </td>
+      </tr>;
+    });
+  }
+
+  document.getElementById('formStock').onsubmit = function(e) {
+    e.preventDefault();
+    const idx = parseInt(document.getElementById('editIndex').value);
+    const med = {
+      code: code.value, nom: nom.value, cat: cat.value,
+      prix: +prix.value, qte: +qte.value, seuil: +seuil.value, peremp: peremp.value
+    };
+    if (idx === -1) stock.push(med); else stock[idx] = med;
+    sauver(); this.reset(); editIndex.value = -1; btnSubmit.innerText = "Enregistrer"; afficher();
+  };
+
+  function modifier(i) {
+    const m = stock[i];
+    editIndex.value = i; code.value = m.code; nom.value = m.nom; cat.value = m.cat;
+    prix.value = m.prix; qte.value = m.qte; seuil.value = m.seuil; peremp.value = m.peremp;
+    btnSubmit.innerText = "Modifier";
+  }
+
+  function supprimer(i) {
+    if (confirm("Supprimer ce médicament ?")) { stock.splice(i, 1); sauver(); afficher(); }
+  }
+
+  afficher();
+</script>
+</body>
+</html>

@@ -1,7 +1,27 @@
-body{
+body { font-family: Arial, sans-serif; margin: 0; height: 100vh; display: flex; flex-direction: column; }
+.fenetre { flex: 1; display: flex; flex-direction: column; }
+.titre { background: #0b2447; color: #fff; padding: 12px 15px; display: flex; justify-content: space-between; font-weight: bold; }
+.corps { display: flex; flex: 1; }
+.menu { width: 210px; background: #0b2447; display: flex; flex-direction: column; }
+.menu a { color: #fff; text-decoration: none; padding: 16px; border-bottom: 1px solid #19376d; font-size: 14px; }
+.menu a.actif { background: #1a8f85; font-weight: bold; }
+.accueil { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+.logo { background: #1a8f85; color: #fff; font-size: 30px; width: 55px; height: 55px; line-height: 55px; border-radius: 10px; margin-bottom: 10px; }
+h1 { color: #0b2447; font-size: 22px; margin: 0; }
+h1 span { color: #1a8f85; display: block; }
+.boutons { display: flex; gap: 12px; margin-top: 25px; }
+.btn { background: #f1f5f9; border: 1px solid #cbd5e1; border-radius: 8px; width: 115px; padding: 12px 5px; text-decoration: none; color: #0b2447; font-weight: bold; font-size: 13px; }
+.btn div { font-size: 24px; margin-bottom: 5px;} 
 
-    background: #FFFFFF;
-    padding: 20px;
-}
 
-
+    .fenetre.plein-ecran { width: 100vw; height: 100vh; border-radius: 0; }
+.fenetre.plein-ecran .corps { height: calc(100vh - 42px); }
+.zone-stock { flex: 1; padding: 20px; overflow-y: auto; }
+.form-stock { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 15px; background: #f1f5f9; padding: 12px; border-radius: 8px; }
+.form-stock input { padding: 7px; border: 1px solid #cbd5e1; border-radius: 4px; width: 130px; }
+.form-stock button { background: #1a8f85; color: white; border: none; padding: 8px 15px; border-radius: 4px; cursor: pointer; font-weight: bold; }
+.filtres { margin-bottom: 12px; display: flex; gap: 8px; }
+.filtres button { padding: 6px 12px; border: 1px solid #0b2447; background: white; border-radius: 4px; cursor: pointer; font-weight: bold; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+th, td { border: 1px solid #cbd5e1; padding: 8px; text-align: left; }
+th { background: #0b2447; color: white;}
