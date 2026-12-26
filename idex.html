@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pharmacie — Nouvelle vente (membre-3)</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="ventes.css">
+</head>
+<body>
+  <main
+    <h1>Nouvelle vente</h1>
+    <div id="message" class="message"></div>
+
+    <form id="form-vente" class="formulaire">
+      <label>Médicament <select id="vente-med"></select></label>
+      <label>Quantité <input id="vente-qte" type="number" min="1" value="1" required></label>
+      <button class="btn" type="submit">Ajouter au panier</button>
+    </form>
+
+    <div class="panier">
+      <h2>Panier</h2>
+      <div class="tableau">
+        <table>
+          <thead><tr><th>Produit</th><th class="droite">Qté</th><th class="droite">Total</th></tr></thead>
+          <tbody id="corps-panier"></tbody>
+        </table>
+      </div>
+      <div class="total"><span>Total</span><span id="total-panier">0 Ar</span></div>
+      <button class="btn" id="btn-valider">Valider la vente</button>
+    </div>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
